@@ -5,23 +5,41 @@
   <title>API-test</title>
 </head>
 <body>
-  <h1>WorldTimeAPI Test</h1>
-  <pre id="output">Hämtar tid...</pre>
+  <h1>API-test</h1>
+  <pre id="time-output">Hämtar tid...</pre>
+  <pre id="holidays-output">Hämtar helgdagar...</pre>
 
   <script>
+    // --- WorldTimeAPI ---
     async function testWorldTimeAPI() {
       try {
         const res = await fetch("https://worldtimeapi.org/api/timezone/Europe/Stockholm");
         if (!res.ok) throw new Error(`HTTP fel: ${res.status}`);
         const data = await res.json();
-        document.getElementById("output").textContent = `API fungerar! Tid: ${data.datetime}`;
+        document.getElementById("time-output").textContent = `WorldTimeAPI fungerar! Tid: ${data.datetime}`;
       } catch (err) {
-        document.getElementById("output").textContent = `API fungerar inte: ${err}`;
-        console.warn(err);
+        document.getElementById("time-output").textContent = `WorldTimeAPI fungerar inte: ${err}`;
+        console.warn("WorldTimeAPI-fel:", err);
+      }
+    }
+
+    // --- Dagsmart helgdagar API ---
+    async function testHolidaysAPI() {
+      const year = new Date().getFullYear();
+      try {
+        const res = await fetch(`https://api.dagsmart.se/holidays?year=${year}&weekends=false`);
+        if (!res.ok) throw new Error(`HTTP fel: ${res.status}`);
+        const data = await res.json();
+        const dates = data.map(h => h.date);
+        document.getElementById("holidays-output").textContent = `Dagsmart API fungerar! Helgdagar: ${dates.join(", ")}`;
+      } catch (err) {
+        document.getElementById("holidays-output").textContent = `Dagsmart API fungerar inte: ${err}`;
+        console.warn("Dagsmart API-fel:", err);
       }
     }
 
     testWorldTimeAPI();
+    testHolidaysAPI();
   </script>
 </body>
 </html>
