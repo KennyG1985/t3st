@@ -2,7 +2,7 @@
 <html lang="sv">
 <head>
   <meta charset="UTF-8">
-  <title>API-test</title>
+  <title>API-test med nytt tid-API</title>
 </head>
 <body>
   <h1>API-test</h1>
@@ -10,16 +10,19 @@
   <pre id="holidays-output">Hämtar helgdagar...</pre>
 
   <script>
-    // --- WorldTimeAPI ---
-    async function testWorldTimeAPI() {
+    // --- TimeZoneDB (nytt tid-API) ---
+    async function testTimeZoneDB() {
+      const API_KEY = "40O5JW280XZE"; // Skaffa gratis API-nyckel från timezonedb.com
+      const url = `https://api.timezonedb.com/v2.1/get-time-zone?key=${API_KEY}&format=json&by=zone&zone=Europe/Stockholm`;
+
       try {
-        const res = await fetch("https://worldtimeapi.org/api/timezone/Europe/Stockholm");
+        const res = await fetch(url);
         if (!res.ok) throw new Error(`HTTP fel: ${res.status}`);
         const data = await res.json();
-        document.getElementById("time-output").textContent = `WorldTimeAPI fungerar! Tid: ${data.datetime}`;
+        document.getElementById("time-output").textContent = `TimeZoneDB fungerar! Tid: ${data.formatted}`;
       } catch (err) {
-        document.getElementById("time-output").textContent = `WorldTimeAPI fungerar inte: ${err}`;
-        console.warn("WorldTimeAPI-fel:", err);
+        document.getElementById("time-output").textContent = `TimeZoneDB fungerar inte: ${err}`;
+        console.warn("TimeZoneDB-fel:", err);
       }
     }
 
@@ -38,7 +41,7 @@
       }
     }
 
-    testWorldTimeAPI();
+    testTimeZoneDB();
     testHolidaysAPI();
   </script>
 </body>
