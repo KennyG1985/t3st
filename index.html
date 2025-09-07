@@ -3,16 +3,62 @@
 <head>
   <meta charset="UTF-8">
   <title>API-test med nytt tid-API</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #a8dadc, #457b9d);
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 2rem;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+    }
+
+    .output-container {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 1rem 2rem;
+      border-radius: 12px;
+      margin: 1rem 0;
+      max-width: 90vw;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      text-align: center;
+      font-size: 1.5rem;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+    }
+
+    /* Mobilanpassning */
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 2rem;
+      }
+      .output-container {
+        font-size: 1.2rem;
+        padding: 0.8rem 1.5rem;
+      }
+    }
+  </style>
 </head>
 <body>
   <h1>API-test</h1>
-  <pre id="time-output">Hämtar tid...</pre>
-  <pre id="holidays-output">Hämtar helgdagar...</pre>
+  <div class="output-container" id="time-output">Hämtar tid...</div>
+  <div class="output-container" id="holidays-output">Hämtar helgdagar...</div>
 
   <script>
     // --- TimeZoneDB (nytt tid-API) ---
     async function testTimeZoneDB() {
-      const API_KEY = "40O5JW280XZE"; // Skaffa gratis API-nyckel från timezonedb.com
+      const API_KEY = "40O5JW280XZE"; // Din API-nyckel från timezonedb.com
       const url = `https://api.timezonedb.com/v2.1/get-time-zone?key=${API_KEY}&format=json&by=zone&zone=Europe/Stockholm`;
 
       try {
@@ -28,13 +74,12 @@
 
     // --- Dagsmart helgdagar API ---
     async function testHolidaysAPI() {
-      const year = new Date().getFullYear();
       try {
+        const year = new Date().getFullYear();
         const res = await fetch(`https://api.dagsmart.se/holidays?year=${year}&weekends=false`);
         if (!res.ok) throw new Error(`HTTP fel: ${res.status}`);
-        const data = await res.json();
-        const dates = data.map(h => h.date);
-        document.getElementById("holidays-output").textContent = `Dagsmart API fungerar! Helgdagar: ${dates.join(", ")}`;
+        await res.json(); // vi behöver inte lista datan
+        document.getElementById("holidays-output").textContent = "Dagsmart API fungerar!";
       } catch (err) {
         document.getElementById("holidays-output").textContent = `Dagsmart API fungerar inte: ${err}`;
         console.warn("Dagsmart API-fel:", err);
