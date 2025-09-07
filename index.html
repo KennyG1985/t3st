@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <title>API-test</title>
+</head>
+<body>
+  <h1>WorldTimeAPI Test</h1>
+  <pre id="output">Hämtar tid...</pre>
+
+  <script>
+    async function testWorldTimeAPI() {
+      try {
+        const res = await fetch("https://worldtimeapi.org/api/timezone/Europe/Stockholm");
+        if (!res.ok) throw new Error(`HTTP fel: ${res.status}`);
+        const data = await res.json();
+        document.getElementById("output").textContent = `API fungerar! Tid: ${data.datetime}`;
+      } catch (err) {
+        document.getElementById("output").textContent = `API fungerar inte: ${err}`;
+        console.warn(err);
+      }
+    }
+
+    testWorldTimeAPI();
+  </script>
+</body>
+</html>
